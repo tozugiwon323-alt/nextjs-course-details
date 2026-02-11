@@ -4,6 +4,7 @@ import { getCourses } from '@/lib/courses';
 
 export default async function Home() {
   const courses = await getCourses();
+  
 
   return (
     <main className="container mx-auto px-4 py-16">
