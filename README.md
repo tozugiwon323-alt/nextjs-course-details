@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+# Course Detail Page - Next.js Project
+
+This project implements a high-performance, SEO-optimized "Course Detail" page using **Next.js App Router**, **Tailwind CSS**, and **TypeScript**. It is designed to demonstrate best practices for Server-Side Rendering (SSR), structured data, and semantic HTML.
+
+## Features
+
+-   **Server-Side Rendering (SSR)**: Leveraging Next.js App Router to fetch data on the server for optimal SEO and performance.
+-   **Dynamic Metadata**: Automatically generates `<title>`, `<meta name="description">`, and Open Graph (OG) tags based on the course data.
+-   **Structured Data (JSON-LD)**: Injects Schema.org `Course` markup to enable Rich Snippets in Google Search results.
+-   **Semantic HTML**: Uses `<article>`, `<section>`, `<header>`, `<footer>`, and `<time>` elements for better accessibility and structure.
+-   **Performance**: Optimized with `next/image` (using `priority` for LCP) and code-splitting.
+-   **Mock Data**: A simulated data service (`src/lib/courses.ts`) mimics API responses.
+
+## Tech Stack
+
+-   **Framework**: Next.js 15+ (App Router)
+-   **Language**: TypeScript
+-   **Styling**: Tailwind CSS
+-   **Deployment**: Ready for Vercel
 
 ## Getting Started
 
-First, run the development server:
+1.  **Clone the repository** (if applicable) or download the source.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+2.  **Install dependencies**:
+    ```bash
+    npm install
+    ```
+
+3.  **Run the development server**:
+    ```bash
+    npm run dev
+    ```
+
+4.  **Open the application**:
+    Navigate to [http://localhost:3000](http://localhost:3000).
+    -   Click on a course card to view the **Course Detail Page** (e.g., `/courses/advanced-nextjs-seo`).
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── courses/
+│   │   └── [slug]/
+│   │       └── page.tsx    # Course Detail Page (SSR, Metadata, JSON-LD)
+│   ├── layout.tsx          # Root Layout
+│   └── page.tsx            # Home Page (Course List)
+├── lib/
+│   └── courses.ts          # Mock Data Service & Types
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Key Implementation Details
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 1. Dynamic Metadata (SEO)
+Located in `src/app/courses/[slug]/page.tsx`, the `generateMetadata` function fetches course data server-side to populate the `<head>` tags before the page is sent to the client.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 2. Structured Data (JSON-LD)
+We construct a valid Schema.org `Course` object and inject it using:
+```tsx
+<script
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+/>
+```
+This allows search engines to understand the specific properties of the course (provider, rating, price).
 
-## Learn More
+### 3. Performance Optimization
+-   **LCP (Largest Contentful Paint)**: The main course image uses `<Image priority />` to preload critical assets.
+-   **CLS (Cumulative Layout Shift)**: Images have defined aspect ratios.
+-   **Fonts**: `next/font` is used to optimize font loading.
 
-To learn more about Next.js, take a look at the following resources:
+## Verification
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+-   **SEO**: Inspect the page source to verify `<title>` and `<meta>` tags.
+-   **Rich Snippets**: Test the URL or code snippet in the [Google Rich Results Test](https://search.google.com/test/rich-results).
+-   **Accessibility**: The page uses semantic tags (`<article>`, `<time>`, `aria-label`) for better screen reader support.
